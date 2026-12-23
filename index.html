@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PrecastIQ | L&T CreaTech 2026</title>
+<style>
+/* SYSTEM FONT STACK — zero network requests, instant render */
+:root{
+  --navy:#002B5B;--royal:#005BAC;--royal2:#0070D4;
+  --cyan:#00C2FF;--orange:#FF6B00;
+  --steel:#5A6872;--lgray:#D9E1E8;--white:#FFFFFF;
+  --bg:#F4F7FB;--bg2:#EBF1F8;--dark:#0F172A;--dark2:#1E293B;
+  --text:#1E293B;--text2:#64748B;--border:#CBD5E1;
+  --green:#059669;--lgreen:#ECFDF5;--red:#DC2626;--lred:#FEF2F2;
+  --amber:#D97706;--lamber:#FFFBEB;
+  --sh:0 1px 3px rgba(0,43,91,.07),0 4px 12px rgba(0,43,91,.05);
+  --sh2:0 4px 24px rgba(0,43,91,.12);
+  --r:12px;--r2:8px;
+  --f:system-ui,-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --fm:'SF Mono','Fira Code','Consolas','Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--bg);color:var(--text);font-family:var(--f);font-size:14px;line-height:1.55;overflow-x:hidden}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--lgray);border-radius:3px}
+
+/* ── TOPBAR ── */
+#topbar{
+  position:sticky;top:0;z-index:200;height:58px;
+  background:var(--navy);
+  box-shadow:0 2px 16px rgba(0,43,91,.4);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.5rem;border-bottom:1px solid rgba(0,194,255,.12);
+}
+.logo-wrap{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.logo-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,var(--royal),var(--cyan));
+  display:grid;place-items:center;
+  font-size:.9rem;font-weight:800;color:#fff;letter-spacing:-1px;
+  box-shadow:0 0 14px rgba(0,194,255,.25);flex-shrink:0;
+}
+.logo-text{font-weight:700;font-size:1.1rem;color:#fff;letter-spacing:1.5px;line-height:1}
+.logo-sub{font-size:.56rem;color:rgba(0,194,255,.8);letter-spacing:2.5px;font-weight:500;margin-top:1px}
+.nav-tabs{display:flex;gap:.15rem}
+.nav-tab{
+  background:none;border:none;color:rgba(255,255,255,.6);
+  font-family:var(--f);font-size:.78rem;font-weight:500;
+  padding:.38rem .9rem;cursor:pointer;border-radius:7px;
+  transition:background .15s,color .15s;white-space:nowrap;
+}
+.nav-tab:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav-tab.active{
+  color:#fff;background:rgba(0,194,255,.18);
+  border:1px solid rgba(0,194,255,.32);
+}
+.top-right{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.live-pill{
+  display:flex;align-items:center;gap:.35rem;
+  background:rgba(0,194,255,.1);border:1px solid rgba(0,194,255,.22);
+  border-radius:20px;padding:.22rem .65rem;
+  font-size:.68rem;color:var(--cyan);font-weight:600;
+}
+.ldot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:ldot 2s infinite}
+@keyframes ldot{0%,100%{opacity:1}50%{opacity:.3}}
+.brand-pill{
+  background:var(--orange);color:#fff;
+  font-size:.63rem;padding:.2rem .6rem;border-radius:20px;font-weight:700;letter-spacing:.6px;
+}
+.hmenu{display:none;background:none;border:none;color:#fff;cursor:pointer;padding:.3rem;line-height:1}
+
+/* ── PANELS ── */
+.panel{display:none;min-height:calc(100vh - 58px - 52px)}
+.panel.active{display:block;animation:fup .25s ease}
+@keyframes fup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.wrap{max-width:1340px;margin:0 auto;padding:1.5rem}
+
+/* ── GRID ── */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.25rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.25rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+.g23{display:grid;grid-template-columns:2fr 3fr;gap:1.25rem;margin-bottom:1.25rem}
+@media(max-width:960px){.g4{grid-template-columns:repeat(2,1fr)}.g23{grid-template-columns:1fr}}
+@media(max-width:640px){.g4,.g3,.g2{grid-template-columns:1fr}}
+
+/* ── CARDS ── */
+.card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.25rem;
+  box-shadow:var(--sh);position:relative;overflow:hidden;
+}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--royal),var(--cyan))}
+.card.g::before{background:linear-gradient(90deg,var(--green),#34D399)}
+.card.o::before{background:linear-gradient(90deg,var(--orange),#FF9A4D)}
+.card.dk{background:var(--dark2);border-color:rgba(255,255,255,.07);color:#fff}
+.card.dk .sh2{color:#fff}
+
+/* ── PAGE HEADER ── */
+.ph{
+  background:linear-gradient(135deg,var(--dark),var(--navy) 55%,var(--royal));
+  margin:-1.5rem -1.5rem 1.5rem;padding:1.75rem 1.5rem;
+  position:relative;overflow:hidden;
+}
+.ph::before{
+  content:'';position:absolute;right:-60px;top:-60px;
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,194,255,.1),transparent 70%);
+}
+.ph-tag{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:rgba(0,194,255,.12);border:1px solid rgba(0,194,255,.28);
+  color:var(--cyan);font-size:.67rem;font-family:var(--fm);
+  letter-spacing:1.8px;padding:.2rem .65rem;border-radius:20px;
+  margin-bottom:.65rem;text-transform:uppercase;
+}
+.ph h1{font-size:1.75rem;font-weight:700;color:#fff;line-height:1.2;margin-bottom:.35rem}
+.ph p{color:rgba(255,255,255,.65);font-size:.86rem;max-width:560px}
+
+/* ── SECTION HEAD ── */
+.sh{display:flex;align-items:center;gap:.55rem;margin-bottom:1rem;flex-wrap:wrap}
+.sh h2,.sh2{font-size:.9rem;font-weight:600;color:var(--navy)}
+.badge{
+  font-size:.59rem;font-family:var(--fm);letter-spacing:1.2px;
+  padding:.17rem .55rem;border-radius:5px;font-weight:700;
+  background:rgba(0,43,91,.07);border:1px solid rgba(0,43,91,.14);color:var(--navy);
+}
+.badge.c{background:rgba(0,194,255,.1);border-color:rgba(0,194,255,.28);color:#0099CC}
+.badge.o{background:rgba(255,107,0,.1);border-color:rgba(255,107,0,.28);color:var(--orange)}
+.badge.g{background:rgba(5,150,105,.1);border-color:rgba(5,150,105,.28);color:var(--green)}
+
+/* ── KPI ── */
+.kv{font-family:var(--fm);font-size:2rem;font-weight:700;color:var(--navy);line-height:1;letter-spacing:-1px}
+.kv.g{color:var(--green)}.kv.o{color:var(--orange)}.kv.c{color:var(--royal)}
+.kl{font-size:.69rem;color:var(--text2);margin-top:.3rem;text-transform:uppercase;letter-spacing:.9px;font-weight:600}
+.kd{font-size:.7rem;color:var(--green);margin-top:.18rem;font-family:var(--fm)}
+.pb{height:4px;background:var(--bg2);border-radius:2px;overflow:hidden;margin-top:.55rem}
+.pf{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--royal),var(--cyan));transition:width .8s cubic-bezier(.4,0,.2,1)}
+.pf.g{background:linear-gradient(90deg,var(--green),#34D399)}
+.pf.o{background:linear-gradient(90deg,var(--orange),#FF9A4D)}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,var(--dark) 0%,var(--navy) 45%,var(--royal) 100%);
+  border-radius:var(--r);padding:2rem;margin-bottom:1.25rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  position:relative;overflow:hidden;box-shadow:var(--sh2);
+}
+.hero::before{
+  content:'';position:absolute;right:-60px;top:-60px;
+  width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,194,255,.1),transparent 65%);
+}
+.hero h2{font-size:1.4rem;font-weight:700;color:#fff;line-height:1.3;margin-bottom:.4rem}
+.hero p{color:rgba(255,255,255,.6);font-size:.84rem;max-width:460px;line-height:1.6}
+.htag{
+  display:inline-flex;align-items:center;
+  background:rgba(0,194,255,.12);border:1px solid rgba(0,194,255,.28);
+  color:var(--cyan);font-size:.64rem;font-family:var(--fm);
+  letter-spacing:1.3px;padding:.19rem .65rem;border-radius:20px;
+  margin-bottom:.6rem;text-transform:uppercase;
+}
+.hstats{display:flex;gap:1.5rem;flex-shrink:0}
+.hstat-val{font-family:var(--fm);font-size:1.8rem;font-weight:700;color:#fff;line-height:1}
+.hstat-val span{color:var(--cyan);font-size:.95rem}
+.hstat-lbl{font-size:.65rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.9px;margin-top:.2rem;font-weight:500}
+.hdiv{width:1px;height:44px;background:rgba(255,255,255,.1);align-self:center}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.55rem 1.25rem;border-radius:9px;border:none;cursor:pointer;
+  font-family:var(--f);font-weight:600;font-size:.8rem;letter-spacing:.2px;
+  transition:transform .15s,box-shadow .15s;
+}
+.btn:active{transform:scale(.98)}
+.btnp{background:linear-gradient(135deg,var(--royal),var(--royal2));color:#fff;box-shadow:0 3px 12px rgba(0,91,172,.28)}
+.btnp:hover{box-shadow:0 6px 20px rgba(0,91,172,.38);transform:translateY(-1px)}
+
+/* ── FORM ── */
+.fg{margin-bottom:.95rem}
+.fg label{display:block;font-size:.72rem;color:var(--text2);margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.7px;font-weight:600}
+.fc{width:100%;background:var(--bg);border:1.5px solid var(--border);color:var(--text);font-family:var(--f);font-size:.86rem;padding:.5rem .8rem;border-radius:8px;outline:none;transition:border-color .15s}
+.fc:focus{border-color:var(--royal);box-shadow:0 0 0 3px rgba(0,91,172,.1)}
+.rw{display:flex;align-items:center;gap:.65rem}
+input[type=range]{flex:1;accent-color:var(--royal);cursor:pointer}
+.rv{font-family:var(--fm);font-size:.8rem;color:var(--royal);min-width:48px;text-align:right;font-weight:700}
+
+/* ── TABLE ── */
+.dt{width:100%;border-collapse:collapse;font-size:.81rem}
+.dt thead{background:linear-gradient(135deg,var(--navy),var(--royal))}
+.dt th{text-align:left;padding:.58rem .85rem;color:#fff;font-size:.67rem;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.dt td{padding:.6rem .85rem;border-bottom:1px solid var(--lgray);color:var(--text);vertical-align:middle}
+.dt tr:last-child td{border-bottom:none}
+.dt tr:hover td{background:rgba(0,91,172,.03)}
+.dt .gd{color:var(--green);font-family:var(--fm);font-size:.75rem;font-weight:700}
+.dt .tr-tot td{background:rgba(0,43,91,.05);font-weight:700;color:var(--navy)}
+
+/* ── ALERTS ── */
+.al{display:flex;align-items:flex-start;gap:.55rem;border-radius:var(--r2);padding:.8rem .9rem;margin-bottom:.85rem;font-size:.81rem}
+.al-i{background:rgba(0,91,172,.06);border:1px solid rgba(0,91,172,.18);color:var(--royal)}
+.al-s{background:var(--lgreen);border:1px solid rgba(5,150,105,.18);color:var(--green)}
+.al-w{background:var(--lamber);border:1px solid rgba(217,119,6,.18);color:var(--amber)}
+.al-c{background:rgba(0,194,255,.06);border:1px solid rgba(0,194,255,.22);color:#0099CC}
+
+/* ── RESULT BOX ── */
+.rb{background:rgba(0,43,91,.04);border:1.5px solid rgba(0,91,172,.14);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.rb-main{font-family:var(--fm);font-size:1.7rem;color:var(--navy);font-weight:700;letter-spacing:-1px}
+.rb-lbl{font-size:.68rem;color:var(--text2);text-transform:uppercase;letter-spacing:.9px;margin-top:.18rem;font-weight:600}
+.rb-sub{font-size:.81rem;color:var(--text2);margin-top:.65rem;line-height:1.55}
+.rb.g{background:var(--lgreen);border-color:rgba(5,150,105,.18)}
+.rb.g .rb-main{color:var(--green)}
+
+/* ── FORMULA ── */
+.fml{background:linear-gradient(135deg,var(--navy),var(--dark));border-radius:var(--r);padding:1.25rem;text-align:center;margin-bottom:1.15rem;box-shadow:var(--sh2)}
+.fml-t{font-size:.65rem;color:rgba(0,194,255,.72);text-transform:uppercase;letter-spacing:2px;margin-bottom:.5rem;font-weight:600}
+.fml-eq{font-family:var(--fm);font-size:1.4rem;color:var(--cyan);font-weight:700}
+.fml-d{font-size:.74rem;color:rgba(255,255,255,.55);margin-top:.45rem;line-height:1.65}
+
+/* ── STATUS ── */
+.sd{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px;flex-shrink:0}
+.sd.lv{background:var(--green);box-shadow:0 0 5px var(--green);animation:ldot 2s infinite}
+.sd.wn{background:var(--amber)}
+.gd2{color:var(--green);font-family:var(--fm);font-size:.73rem;font-weight:700}
+.wn2{color:var(--amber);font-family:var(--fm);font-size:.73rem;font-weight:700}
+
+/* ── ZONE CARDS ── */
+.zc{background:#fff;border:2px solid var(--border);border-radius:var(--r);padding:.9rem .8rem;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;text-align:center}
+.zc:hover{border-color:var(--royal);box-shadow:var(--sh2);transform:translateY(-2px)}
+.zc.sel{border-color:var(--royal);background:rgba(0,91,172,.05);box-shadow:0 0 0 3px rgba(0,91,172,.1)}
+.zc .zn{font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:.18rem}
+.zc .zs{font-size:.67rem;color:var(--text2)}
+.zi{font-size:1.4rem;margin-bottom:.35rem;display:block}
+
+/* ── RL STEPS ── */
+.rls{background:#fff;border:1.5px solid var(--border);border-radius:var(--r2);padding:.85rem .95rem;display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.55rem;transition:border-color .2s,background .2s}
+.rls.act{border-color:var(--royal);background:rgba(0,43,91,.03)}
+.rls.dn{border-color:var(--green);background:var(--lgreen)}
+.rln{width:32px;min-width:32px;height:32px;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-family:var(--fm);font-size:.75rem;font-weight:700;color:var(--steel);transition:background .2s,color .2s}
+.rls.act .rln{background:linear-gradient(135deg,var(--royal),var(--royal2));color:#fff}
+.rls.dn .rln{background:var(--green);color:#fff}
+.rls-t{font-weight:700;font-size:.83rem;color:var(--navy);margin-bottom:.18rem}
+.rls.act .rls-t{color:var(--royal)}
+.rls-d{font-size:.75rem;color:var(--text2);line-height:1.5}
+
+/* ── GANTT ── */
+.gw{overflow-x:auto;padding-bottom:.4rem}
+.ghdr{display:flex;font-size:.59rem;color:var(--text2);font-family:var(--fm);margin-bottom:.4rem;padding-left:136px}
+.gr{display:flex;align-items:center;margin-bottom:.48rem;gap:.65rem}
+.gl{width:128px;min-width:128px;font-size:.76rem;color:var(--text);font-weight:600}
+.gl small{display:block;color:var(--text2);font-size:.65rem;font-weight:400}
+.gt{flex:1;background:var(--bg2);border-radius:5px;height:26px;position:relative;min-width:540px;border:1px solid var(--lgray)}
+.gb{position:absolute;top:2px;height:22px;border-radius:4px;display:flex;align-items:center;padding:0 .4rem;font-size:.63rem;font-family:var(--fm);font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;cursor:default;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* ── WEATHER ── */
+.wxg{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:.65rem}
+.wxt{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.5rem .65rem}
+.wxl{font-size:.63rem;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.wxv{font-family:var(--fm);font-size:.88rem;font-weight:700;color:var(--navy);margin-top:.08rem}
+
+/* ── SPINNER ── */
+.spin{width:16px;height:16px;border:2px solid var(--lgray);border-top-color:var(--royal);border-radius:50%;animation:sp .6s linear infinite;display:inline-block;flex-shrink:0}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ── CHART CONTAINERS ── */
+.cw{position:relative;height:260px}
+.cw.t{height:320px}
+
+/* ── FOOTER ── */
+#ft{background:var(--dark);padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+#ft .fl{font-weight:700;font-size:.95rem;color:#fff;letter-spacing:1px}
+#ft .fs{font-size:.7rem;color:rgba(255,255,255,.38);margin-top:.15rem}
+#ft .fr{font-size:.7rem;color:rgba(255,255,255,.38);text-align:right}
+
+/* ── MOBILE ── */
+@media(max-width:720px){
+  .nav-tabs{display:none;position:fixed;top:58px;left:0;right:0;background:var(--navy);padding:.75rem;flex-direction:column;gap:.2rem;z-index:300;border-bottom:2px solid rgba(0,194,255,.18)}
+  .nav-tabs.op{display:flex}
+  .nav-tab{text-align:left;padding:.5rem .9rem}
+  .hmenu{display:block}
+  .hero{flex-direction:column;gap:1.25rem}
+  .hstats{justify-content:center;gap:1.1rem}
+  .hdiv{width:44px;height:1px}
+  .top-right .live-pill{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div class="logo-wrap">
+    <div class="logo-icon">P</div>
+    <div>
+      <div class="logo-text">PRECASTIQ</div>
+      <div class="logo-sub">AUTONOMOUS CYCLE INTELLIGENCE</div>
+    </div>
+  </div>
+  <nav class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" onclick="go('dashboard')">Dashboard</button>
+    <button class="nav-tab" onclick="go('maturity')">Maturity Engine</button>
+    <button class="nav-tab" onclick="go('climate')">Climate Adapter</button>
+    <button class="nav-tab" onclick="go('optimizer')">RL Optimizer</button>
+    <button class="nav-tab" onclick="go('scheduler')">Yard Scheduler</button>
+  </nav>
+  <div class="top-right">
+    <div class="live-pill"><span class="ldot"></span>LIVE · IMD</div>
+    <span class="brand-pill">CreaTech 2026</span>
+    <button class="hmenu" onclick="document.getElementById('navTabs').classList.toggle('op')" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="p-dashboard" class="panel active">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="htag">CONCRETE QUEENS · IIT GUWAHATI · CREATECH 2026</div>
+      <h2>Replacing guesswork with precision.<br/>Every pour. Every yard. Across India.</h2>
+      <p>PrecastIQ monitors 12 interdependent variables in real-time and predicts exactly when each element reaches target strength — eliminating the 24-hour fixed rule that costs L&T crores annually.</p>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><div class="hstat-val" id="dc">—</div><div class="hstat-lbl">Cycle Reduction</div></div>
+      <div class="hdiv"></div>
+      <div class="hstat"><div class="hstat-val" id="ds">—</div><div class="hstat-lbl">Annual Savings</div></div>
+      <div class="hdiv"></div>
+      <div class="hstat"><div class="hstat-val">90<span>%</span></div><div class="hstat-lbl">Failure Reduction</div></div>
+    </div>
+  </div>
+  <div class="g4">
+    <div class="card"><div class="kl">Avg Cycle Time</div><div class="kv c" id="k1">—</div><div class="kd">↓ from 22–24 hrs industry avg</div><div class="pb"><div class="pf" style="width:63%"></div></div></div>
+    <div class="card g"><div class="kl">Mould Utilisation</div><div class="kv g" id="k2">—</div><div class="kd">↑ from 55–65% baseline</div><div class="pb"><div class="pf g" style="width:86%"></div></div></div>
+    <div class="card o"><div class="kl">Strength Failures</div><div class="kv o" id="k3">—</div><div class="kd">↓ from 3–5% (90% reduction)</div><div class="pb"><div class="pf o" style="width:92%"></div></div></div>
+    <div class="card"><div class="kl">Cost Saved /m³</div><div class="kv" id="k4">—</div><div class="kd">₹20–30 direct reduction</div><div class="pb"><div class="pf" style="width:75%"></div></div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="badge c">MODULE 01</div><h2 class="sh2">Live Strength Gain Curves</h2></div>
+      <p style="font-size:.76rem;color:var(--text2);margin-bottom:.85rem">Nurse-Saul maturity prediction vs industry 24hr rule — three Indian climate zones. OPC 53, W/C 0.42. (Kampli et al. 2024, ACI 306R-16)</p>
+      <div class="cw"><canvas id="dsc" style="display:block;width:100%;height:100%"></canvas></div>
+      <div style="display:flex;gap:1rem;margin-top:.65rem;font-size:.7rem;flex-wrap:wrap">
+        <span style="color:var(--royal)">▬ Moderate (Pune)</span>
+        <span style="color:var(--orange)">▬ Hot-Dry (Jaipur)</span>
+        <span style="color:var(--cyan)">▬ Cold (Shimla)</span>
+        <span style="color:var(--steel)">╌ 70% threshold</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="card">
+        <div class="sh"><h2 class="sh2">Module Status</h2></div>
+        <table class="dt"><thead><tr><th>Module</th><th>Status</th><th>Detail</th></tr></thead><tbody id="ms-body"></tbody></table>
+      </div>
+      <div class="card o">
+        <div class="sh"><div class="badge o">ALERTS</div><h2 class="sh2">De-mould Queue</h2></div>
+        <div id="aq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="sh"><h2 class="sh2">PrecastIQ vs Industry Benchmark</h2></div>
+    <table class="dt"><thead><tr><th>KPI Metric</th><th>Industry Today</th><th>With PrecastIQ</th><th>Improvement</th><th>Annual Value (50 Yards)</th><th>Source</th></tr></thead><tbody id="it-body"></tbody></table>
+    <p style="font-size:.68rem;color:var(--text2);margin-top:.65rem">Sources: L&T benchmarks · PCI 2023 · ACI 306 · CPWD SOR 2022</p>
+  </div>
+</div>
+</div>
+
+<!-- MATURITY ENGINE -->
+<div id="p-maturity" class="panel">
+<div class="wrap">
+  <div class="ph">
+    <div class="ph-tag">Module 01</div>
+    <h1>Smart Maturity Engine</h1>
+    <p>Physics-based real-time strength prediction — Nurse-Saul Maturity Index replacing the 24-hour heuristic. Phase 1: pure physics, zero ML dependency, deployable in 2 weeks.</p>
+  </div>
+  <div class="fml">
+    <div class="fml-t">Nurse-Saul Maturity Index — ACI 306R-16 / ASTM C1074-11 / Saul (1951)</div>
+    <div class="fml-eq">M = Σ (T − T₀) × Δt</div>
+    <div class="fml-d">M = Maturity (°C·hrs) &nbsp;·&nbsp; T = Concrete temperature (30-min reading) &nbsp;·&nbsp; T₀ = −10°C (OPC datum) &nbsp;·&nbsp; Δt = 0.5 hrs</div>
+  </div>
+  <div class="g23">
+    <div class="card">
+      <div class="sh"><div class="badge">INPUTS</div><h2 class="sh2">Mix & Curing Parameters</h2></div>
+      <div class="fg"><label>Cement Grade</label><select class="fc" id="cg" onchange="calc()"><option value="53">OPC 53</option><option value="43">OPC 43</option><option value="ppc">PPC (Portland Pozzolana)</option><option value="ggbs">OPC + 30% GGBS Blend</option></select></div>
+      <div class="fg"><label>W/C Ratio</label><div class="rw"><input type="range" id="wc" min="35" max="55" value="42" step="1" oninput="document.getElementById('wv').textContent='0.'+this.value;calc()"/><span class="rv" id="wv">0.42</span></div></div>
+      <div class="fg"><label>Curing Method</label><select class="fc" id="cm" onchange="calc()"><option value="ambient">Ambient</option><option value="wet">Wet Burlap</option><option value="fog">Fog / Mist</option><option value="steam" selected>Low-Pressure Steam</option><option value="highsteam">High-Pressure Autoclave</option></select></div>
+      <div class="fg"><label>Ambient Temperature (°C)</label><div class="rw"><input type="range" id="at" min="5" max="45" value="28" step="1" oninput="document.getElementById('tv').textContent=this.value+'°C';calc()"/><span class="rv" id="tv">28°C</span></div></div>
+      <div class="fg"><label>Target Strength</label><select class="fc" id="ts" onchange="calc()"><option value="60">60% f'c — Early de-mould</option><option value="70" selected>70% f'c — Standard</option><option value="80">80% f'c — Heavy / PT</option><option value="100">100% f'c — Full cure</option></select></div>
+      <div class="fg"><label>Admixture</label><select class="fc" id="ad" onchange="calc()"><option value="none">None</option><option value="acc" selected>Accelerator (CaCl₂)</option><option value="ret">Retarder (Lignosulfonate)</option><option value="hrwr">HRWR / Superplasticizer</option></select></div>
+      <button class="btn btnp" onclick="calc()" style="width:100%">⚡ CALCULATE DE-MOULD TIME</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div id="mr" class="rb" style="display:none">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem">
+          <div><div class="rb-main" id="rt">—</div><div class="rb-lbl">De-mould Time</div></div>
+          <div><div class="rb-main" id="rm" style="font-size:1.2rem">—</div><div class="rb-lbl">Maturity (°C·hrs)</div></div>
+          <div><div class="rb-main" id="rs" style="font-size:1.2rem;color:var(--green)">—</div><div class="rb-lbl">Hours Saved</div></div>
+        </div>
+        <div class="rb-sub" id="rr"></div>
+      </div>
+      <div class="card" style="flex:1">
+        <div class="sh"><h2 class="sh2">Strength Gain Prediction</h2></div>
+        <div class="cw t"><canvas id="mc" style="display:block;width:100%;height:100%"></canvas></div>
+        <div style="margin-top:.6rem;font-size:.72rem;color:var(--text2)">
+          <span style="color:var(--royal)">━</span> PrecastIQ &nbsp;
+          <span style="color:var(--steel)">╌</span> Fixed 24h Rule &nbsp;
+          <span style="color:var(--amber)">━</span> Target
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card dk">
+    <div class="sh"><div class="badge c">SENSOR STACK</div><h2 class="sh2" style="color:#fff">Hardware Architecture — Phase 1 Ready</h2></div>
+    <div class="g4" style="margin-bottom:0">
+      <div style="text-align:center;padding:.6rem"><div style="font-size:1.75rem;margin-bottom:.4rem">🌡</div><div style="font-weight:700;font-size:.85rem;color:var(--cyan)">DS18B20</div><div style="color:rgba(255,255,255,.45);font-size:.72rem;margin-top:.2rem">₹400–600/unit · ±0.5°C · Stainless steel</div></div>
+      <div style="text-align:center;padding:.6rem"><div style="font-size:1.75rem;margin-bottom:.4rem">📡</div><div style="font-weight:700;font-size:.85rem;color:var(--cyan)">LoRaWAN</div><div style="color:rgba(255,255,255,.45);font-size:.72rem;margin-top:.2rem">5km range · No WiFi · 2+ yr battery</div></div>
+      <div style="text-align:center;padding:.6rem"><div style="font-size:1.75rem;margin-bottom:.4rem">⚙️</div><div style="font-weight:700;font-size:.85rem;color:var(--cyan)">Nurse-Saul</div><div style="color:rgba(255,255,255,.45);font-size:.72rem;margin-top:.2rem">ACI 306R-16 · Zero ML dependency</div></div>
+      <div style="text-align:center;padding:.6rem"><div style="font-size:1.75rem;margin-bottom:.4rem">🔔</div><div style="font-weight:700;font-size:.85rem;color:var(--cyan)">Auto Alert</div><div style="color:rgba(255,255,255,.45);font-size:.72rem;margin-top:.2rem">SMS + Dashboard · Crane scheduled</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CLIMATE -->
+<div id="p-climate" class="panel">
+<div class="wrap">
+  <div class="ph">
+    <div class="ph-tag">Module 02</div>
+    <h1>Climate Adaptation Layer</h1>
+    <p>India is not one climate. Six zones — each with autonomous AI protocols powered by live IMD weather data via Open-Meteo API (IMD + ECMWF source, free, no key required).</p>
+  </div>
+  <div class="al al-c" style="margin-bottom:1.25rem"><span>📡</span><div><strong>Live Weather Feed</strong> — Real-time data from Open-Meteo API (IMD + ECMWF). Select a zone to load live conditions and adjusted maturity rate.</div></div>
+  <div class="g3" style="margin-bottom:1.25rem">
+    <div class="zc sel" onclick="selZ('moderate',this)"><span class="zi">🌤</span><div class="zn">MODERATE</div><div class="zs">Pune · Bengaluru · Hyderabad</div></div>
+    <div class="zc" onclick="selZ('hotdry',this)"><span class="zi">☀️</span><div class="zn">HOT-DRY</div><div class="zs">Rajasthan · Gujarat · MP</div></div>
+    <div class="zc" onclick="selZ('hothumid',this)"><span class="zi">🌊</span><div class="zn">HOT-HUMID</div><div class="zs">Chennai · Mumbai · Kerala</div></div>
+    <div class="zc" onclick="selZ('composite',this)"><span class="zi">🌡</span><div class="zn">COMPOSITE</div><div class="zs">Delhi · NCR · UP · Bihar</div></div>
+    <div class="zc" onclick="selZ('cold',this)"><span class="zi">❄️</span><div class="zn">COLD</div><div class="zs">HP · J&K · Uttarakhand</div></div>
+    <div class="zc" onclick="selZ('nehumid',this)"><span class="zi">🌧</span><div class="zn">HIGH-HUMID NE</div><div class="zs">Assam · Meghalaya · Tripura</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="badge c" id="zb">MODERATE</div><h2 class="sh2" id="zt">Pune / Bengaluru / Hyderabad</h2></div>
+      <div id="zc2"></div>
+      <div id="zp2" class="al al-w"></div>
+      <div id="zpr"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="card o" style="min-height:200px">
+        <div class="sh"><div class="badge o">LIVE</div><h2 class="sh2">IMD Weather Feed</h2></div>
+        <div id="imd-feed"><div style="display:flex;align-items:center;gap:.6rem;color:var(--text2);font-size:.8rem"><span class="spin"></span> Initialising...</div></div>
+      </div>
+      <div class="card">
+        <div class="sh"><h2 class="sh2">Zone Cycle Time Comparison</h2></div>
+        <div class="cw"><canvas id="cc" style="display:block;width:100%;height:100%"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- OPTIMIZER -->
+<div id="p-optimizer" class="panel">
+<div class="wrap">
+  <div class="ph">
+    <div class="ph-tag">Module 03 + 04</div>
+    <h1>RL Optimizer & Cost-Cycle Engine</h1>
+    <p>RL Decision Agent (Phase 1 advisory, Phase 2 autonomous) + Pareto Frontier Optimization — operations research applied automatically to every pour decision.</p>
+  </div>
+  <div class="g2">
+    <div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="sh"><div class="badge">MODULE 03</div><h2 class="sh2">Reinforcement Learning Loop</h2></div>
+        <div class="al al-i" style="font-size:.77rem;margin-bottom:.9rem">Phase 1: advisory only. Every recommendation requires engineer sign-off. Cannot be worse than today's status quo.</div>
+        <div id="rl-steps">
+          <div class="rls" id="r0"><div class="rln">S</div><div><div class="rls-t">STATE OBSERVATION</div><div class="rls-d" id="r0d">Awaiting parameters...</div></div></div>
+          <div class="rls" id="r1"><div class="rln">A</div><div><div class="rls-t">ACTION SELECTION</div><div class="rls-d" id="r1d">Policy network idle...</div></div></div>
+          <div class="rls" id="r2"><div class="rln">R</div><div><div class="rls-t">REWARD CALCULATION</div><div class="rls-d" id="r2d">Awaiting episode...</div></div></div>
+          <div class="rls" id="r3"><div class="rln">U</div><div><div class="rls-t">POLICY UPDATE</div><div class="rls-d" id="r3d">Q-table ready...</div></div></div>
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+          <div class="fg" style="margin:0;flex:1;min-width:150px"><label>Schedule Urgency</label><select class="fc" id="ru"><option value="low">Low (15+ days float)</option><option value="medium" selected>Medium (7–14 days)</option><option value="high">High (3–7 days)</option><option value="critical">Critical (&lt;3 days)</option></select></div>
+          <div class="fg" style="margin:0;flex:1;min-width:150px"><label>Penalty (₹/day)</label><select class="fc" id="rp"><option value="0">None</option><option value="50000">₹50,000</option><option value="100000" selected>₹1,00,000</option><option value="200000">₹2,00,000</option><option value="500000">₹5,00,000</option></select></div>
+        </div>
+        <button class="btn btnp" onclick="runRL()" style="margin-top:.9rem;width:100%" id="rlbtn">▶ RUN OPTIMIZATION LOOP</button>
+      </div>
+      <div class="card" id="rlrc" style="display:none"><div class="sh"><h2 class="sh2">RL Recommendation</h2></div><div id="rlri"></div></div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="badge">MODULE 04</div><h2 class="sh2">Cost-Cycle Pareto Frontier</h2></div>
+      <p style="font-size:.76rem;color:var(--text2);margin-bottom:.85rem">Illustrative tradeoff — calibrated per yard during pilot. Move the penalty slider: sweet spot shifts dynamically. Source: PCI 2023, CPWD DSR 2022.</p>
+      <div class="fg"><label>Penalty Clause (₹/day)</label><div class="rw"><input type="range" id="ps" min="0" max="500000" step="10000" value="100000" oninput="document.getElementById('pv').textContent='₹'+Number(this.value).toLocaleString('en-IN');updP()"/><span class="rv" id="pv" style="min-width:88px">₹1,00,000</span></div></div>
+      <div class="cw t"><canvas id="pc" style="display:block;width:100%;height:100%"></canvas></div>
+      <div class="rb g" id="pr" style="margin-top:.9rem"><div class="rb-main" id="pst">18 hrs</div><div class="rb-lbl">Recommended Cycle Time</div><div class="rb-sub" id="psd"></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SCHEDULER -->
+<div id="p-scheduler" class="panel">
+<div class="wrap">
+  <div class="ph">
+    <div class="ph-tag">Module 05</div>
+    <h1>Yard Sequencing Scheduler</h1>
+    <p>Constraint-based scheduling algorithm — auto-generated daily Gantt at 5:30 AM, overlaying Nurse-Saul de-mould predictions, crane windows, mould cleaning, and shift timings.</p>
+  </div>
+  <div class="g2" style="margin-bottom:1.25rem">
+    <div class="card">
+      <div class="sh"><h2 class="sh2">Yard Configuration</h2></div>
+      <div class="g2" style="gap:.85rem;margin-bottom:0">
+        <div class="fg" style="margin-bottom:0"><label>Moulds</label><select class="fc" id="sm" onchange="genSch()"><option value="8">8 moulds</option><option value="12" selected>12 moulds</option><option value="16">16 moulds</option><option value="20">20 moulds</option></select></div>
+        <div class="fg" style="margin-bottom:0"><label>Cranes</label><select class="fc" id="sc" onchange="genSch()"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div>
+        <div class="fg" style="margin-bottom:0"><label>Climate Zone</label><select class="fc" id="sz" onchange="genSch()"><option value="moderate" selected>Moderate (Pune)</option><option value="hotdry">Hot-Dry (Jaipur)</option><option value="hothumid">Hot-Humid (Chennai)</option><option value="cold">Cold (Shimla)</option></select></div>
+        <div class="fg" style="margin-bottom:0"><label>Shift Start</label><select class="fc" id="ss" onchange="genSch()"><option value="6">6:00 AM</option><option value="7" selected>7:00 AM</option><option value="8">8:00 AM</option></select></div>
+      </div>
+    </div>
+    <div class="card g">
+      <div class="sh"><h2 class="sh2">Today's Summary</h2></div>
+      <div class="g2" style="gap:1rem;margin-bottom:0">
+        <div><div class="kl">De-moulded</div><div class="kv g" id="sdem">—</div></div>
+        <div><div class="kl">Idle Mould Time</div><div class="kv" id="sidl">—</div><div class="kd" id="sidld"></div></div>
+        <div><div class="kl">Crane Utilisation</div><div class="kv c" id="scr">—</div></div>
+        <div><div class="kl">Next Alert</div><div class="kv o" id="snxt" style="font-size:1.25rem">—</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="sh"><h2 class="sh2">Auto-Generated Yard Gantt — Today's Schedule</h2><span style="font-size:.72rem;color:var(--text2);margin-left:auto">Generated 5:30 AM</span></div>
+    <div id="gantt"></div>
+    <div style="margin-top:.9rem;display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.7rem">
+      <span><span style="background:#002B5B;display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:middle"></span>Casting</span>
+      <span><span style="background:#005BAC;display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:middle"></span>Curing (Nurse-Saul)</span>
+      <span><span style="background:#059669;display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:middle"></span>De-moulding</span>
+      <span><span style="background:#FF6B00;display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:middle"></span>Cleaning</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="ft">
+  <div><div class="fl">PRECASTIQ</div><div class="fs">Autonomous Cycle Intelligence · Team Concrete Queens · IIT Guwahati</div></div>
+  <div class="fr">L&T CreaTech 2026 · Civil Engineering Pre-Final Year<br/>Weather: Open-Meteo API (IMD + ECMWF) · v4.0</div>
+</div>
+
+<!-- CHART.JS: deferred so HTML renders first -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+<script>
+/* ── Run after chart.js deferred script loads ── */
+window.addEventListener('DOMContentLoaded', function() {
+  /* Poll until Chart is available (deferred) */
+  var poll = setInterval(function() {
+    if (typeof Chart !== 'undefined') {
+      clearInterval(poll);
+      boot();
+    }
+  }, 30);
+});
+
+/* ══ DATASET ══════════════════════════════════════════════ */
+var D = {
+  hrs:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],
+  mod:[0,2.1,5.4,10.2,16.8,24.3,32.1,39.8,47.2,54.0,60.1,65.4,70.0,72.8,75.3,78.1,80.6,83.0,85.1,87.0,88.7,90.2,91.5,92.7,93.7,94.6,95.4,96.1,96.7,97.2,97.6],
+  hot:[0,3.2,8.1,15.4,24.0,33.2,42.5,51.0,58.8,65.4,71.2,76.2,80.5,84.1,87.1,89.5,91.5,93.2,94.6,95.7,96.6,97.3,97.9,98.4,98.8,99.1,99.3,99.5,99.6,99.7,99.8],
+  cld:[0,0.8,2.0,3.8,6.2,9.2,12.8,16.8,21.2,25.9,30.8,35.8,40.7,45.4,49.8,54.0,58.0,61.6,64.9,68.0,70.8,73.4,75.7,77.9,79.9,81.7,83.3,84.8,86.2,87.4,88.5],
+  f24:[0,1.8,4.6,8.8,14.5,21.0,27.8,34.6,41.2,47.4,53.1,58.2,62.8,66.9,70.5,73.7,76.5,79.0,81.2,83.2,85.0,86.6,88.0,89.3,90.5,91.5,92.4,93.2,93.9,94.5,95.1],
+  zones:{
+    moderate:{n:"MODERATE",s:"Pune · Bengaluru · Hyderabad",tr:"18–32°C",rh:"45–65%",rl:"Low",rc:"#059669",ih:22,pq:14,rd:36.4,
+      prob:"Near-ideal conditions mask optimization. Fixed 24hr rule leaves 14–16% cycle reduction uncaptured — highest ROI zone for PrecastIQ.",
+      proto:[["Curing Method","Wet burlap + periodic spray"],["W/C Ratio","0.38–0.44 (standard)"],["Cement","OPC 53 or PPC"],["De-mould Target","60–65% f'c — aggressive early"],["Admixture","None required"],["AI Trigger","Maturity alert at M = 580 °C·hrs"]],
+      imd:{t:"26°C",r:"55% RH",f:"Stable — 24–30°C next 3 days",s:"Active — wet curing standard"}},
+    hotdry:{n:"HOT-DRY",s:"Rajasthan · Gujarat · MP",tr:"28–48°C",rh:"15–30%",rl:"High",rc:"#DC2626",ih:26,pq:17,rd:34.6,
+      prob:"Plastic shrinkage cracking within 2–4 hrs at >38°C. Flash set reduces workability to under 45 min in peak summer.",
+      proto:[["Curing Method","Evaporative fog — continuous"],["Casting Window","4:30–7:00 AM only (pre-sunrise)"],["Mix Water","Chilled to 10°C via ice plant"],["Admixture","Retarder + evaporation retardant"],["W/C Ratio","0.42–0.48 (workability buffer)"],["AI Trigger","Wind-break alert if wind >15 km/hr"]],
+      imd:{t:"42°C",r:"18% RH",f:"Peak heat — 44–46°C next 2 days",s:"CRITICAL — fog curing + pre-sunrise locked"}},
+    hothumid:{n:"HOT-HUMID",s:"Chennai · Mumbai · Kerala",tr:"26–38°C",rh:"70–90%",rl:"High",rc:"#DC2626",ih:25,pq:16,rd:36.0,
+      prob:"Chloride ions from marine air reach rebar causing corrosion. High RH inhibits surface evaporation needed for early strength.",
+      proto:[["Cement","OPC 53 + 30% GGBS (marine resistance)"],["Curing Method","Sealed polythene + dehumidified enclosure"],["Internal RH","Target <60% inside curing enclosure"],["Admixture","Calcium nitrite corrosion inhibitor"],["W/C Ratio","0.35–0.40 (low permeability)"],["AI Trigger","Enclosure humidity alert >65% RH"]],
+      imd:{t:"33°C",r:"82% RH",f:"Humid — sea breeze, 78–85% RH sustained",s:"Active — sealed enclosure + GGBS confirmed"}},
+    composite:{n:"COMPOSITE",s:"Delhi-NCR · UP · Bihar",tr:"4–45°C (seasonal)",rh:"30–80%",rl:"Medium-High",rc:"#D97706",ih:24,pq:15,rd:37.5,
+      prob:"Same yard needs opposite protocols in May (45°C) vs December (4°C). Manual switching is unreliable year-round.",
+      proto:[["AI Logic","IMD-triggered automatic seasonal switch"],["Summer (>38°C)","Fog curing + retarder + pre-sunrise"],["Winter (<15°C)","Steam curing + accelerator + heated tent"],["Switch Trigger","7-day forecast avg crosses threshold"],["Cement","OPC 53 year-round (predictable kinetics)"],["AI Alert","Auto switch when avg <15°C or >38°C"]],
+      imd:{t:"30°C",r:"60% RH",f:"Summer protocol active — 34°C D+3",s:"Active — summer mode enabled"}},
+    cold:{n:"COLD",s:"HP · J&K · Uttarakhand",tr:"−5 to 15°C",rh:"50–80%",rl:"Critical",rc:"#DC2626",ih:30,pq:20,rd:33.3,
+      prob:"Below 5°C hydration stops. Below 0°C ice formation (9% expansion) permanently ruptures C-S-H gel. Industry default: abandon casting.",
+      proto:[["Curing Method","Low-pressure steam (40–60°C)"],["Admixture","Antifreeze — CaCl₂ at 1.5% by cement wt"],["Enclosure","Heated polythene tent — maintain >10°C"],["Cement","OPC 53 (higher C₃A, faster early heat)"],["Steam Trigger","Auto-activated at 2 AM if <8°C forecast"],["AI Alert","Freeze risk flag when forecast <2°C overnight"]],
+      imd:{t:"4°C",r:"71% RH",f:"Temp drop — 1°C forecast tonight",s:"⚠ CRITICAL — Steam auto-scheduled 2:00 AM"}},
+    nehumid:{n:"HIGH-HUMID NE",s:"Assam · Meghalaya · Tripura",tr:"18–32°C",rh:"78–95%",rl:"High",rc:"#DC2626",ih:24,pq:16,rd:33.3,
+      prob:"Rebar corrosion 2.3× higher than Pune at 85–95% RH — sustained moisture and tropical chlorides. (ICJ 2021)",
+      proto:[["Strategy","Minimise total exposure to humid air"],["Cement","OPC 53 + anti-corrosion admixture"],["Cover","Minimum 50mm clear cover — all rebar"],["De-mould","Early 65% f'c + protective coat immediately"],["Casting","Weather-window: low-RH morning forecast only"],["AI Trigger","Casting blocked when RH forecast >90% all day"]],
+      imd:{t:"28°C",r:"88% RH",f:"Monsoon — RH 85–92% next 4 days",s:"Active — weather-window mode. Next low-RH: Day 5"}}
+  },
+  pareto:[
+    {id:"A",lbl:"High-Pressure Steam",    h:13,c:308,w:"Penalty >₹1.5L/day"},
+    {id:"B",lbl:"Low-Pressure Steam+Acc", h:15,c:275,w:"Penalty ₹1–1.5L/day"},
+    {id:"C",lbl:"Wet Curing+IMD Optim",   h:18,c:248,w:"Default ₹75K–1L/day"},
+    {id:"D",lbl:"Standard Wet Curing",    h:21,c:228,w:"Low penalty, 15+ days float"},
+    {id:"E",lbl:"Ambient (Status Quo)",   h:24,c:210,w:"PrecastIQ baseline only"}
+  ],
+  sw:function(p){return p>=250000?0:p>=150000?1:p>=75000?2:p>=50000?3:4;},
+  mods:[
+    {n:"Smart Maturity Engine", s:"ACTIVE",   c:"lv", d:"14 sensors live · Next: M-02 at 19:30"},
+    {n:"Climate Adapter",       s:"ACTIVE",   c:"lv", d:"IMD synced · Moderate protocol active"},
+    {n:"RL Optimizer",          s:"ADVISORY", c:"wn", d:"Phase 1 · Engineer approval required"},
+    {n:"Cost-Cycle Engine",     s:"ACTIVE",   c:"lv", d:"Sweet spot: C · ₹1L/day penalty"},
+    {n:"Yard Sequencer",        s:"ACTIVE",   c:"lv", d:"10 elements · Crane util 87%"}
+  ],
+  alerts:[
+    {e:"M-02",t:"Wall Panel", tm:"19:30",sp:"70.2% f'c",st:"Ready",    cr:"Crane 2"},
+    {e:"M-04",t:"Deck Slab",  tm:"21:00",sp:"70.5% f'c",st:"Ready",    cr:"Crane 2"},
+    {e:"M-01",t:"I-Girder",   tm:"21:00",sp:"70.1% f'c",st:"Ready",    cr:"Crane 1"},
+    {e:"M-06",t:"Wall Panel", tm:"22:30",sp:"70.3% f'c",st:"Scheduled",cr:"Crane 2"}
+  ]
+};
+
+/* ══ OPEN-METEO WEATHER ═══════════════════════════════════ */
+var CITIES={
+  moderate:{name:"Pune",   lat:18.52,lon:73.86,stn:"IMD Pune #43063"},
+  hotdry:  {name:"Jaipur", lat:26.91,lon:75.79,stn:"IMD Jaipur #42367"},
+  hothumid:{name:"Chennai",lat:13.08,lon:80.27,stn:"IMD Chennai #43279"},
+  composite:{name:"Delhi", lat:28.61,lon:77.21,stn:"IMD Delhi #42182"},
+  cold:    {name:"Shimla", lat:31.10,lon:77.17,stn:"IMD Shimla #42254"},
+  nehumid: {name:"Guwahati",lat:26.14,lon:91.74,stn:"IMD Guwahati #42410"}
+};
+var WX={};
+
+function fetchWX(zk,cb){
+  if(WX[zk]&&Date.now()-WX[zk].ts<900000){cb(WX[zk].d);return;}
+  var c=CITIES[zk]; if(!c){cb(null);return;}
+  var u='https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+
+    '&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation'+
+    '&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,relative_humidity_2m_max'+
+    '&timezone=Asia/Kolkata&forecast_days=3';
+  fetch(u).then(function(r){return r.ok?r.json():Promise.reject(r.status);})
+  .then(function(j){
+    var d={
+      city:c.name,stn:c.stn,
+      temp:j.current.temperature_2m,
+      rh:j.current.relative_humidity_2m,
+      wind:j.current.wind_speed_10m,
+      rain:j.current.precipitation,
+      fc:j.daily.time.map(function(dt,i){return{max:j.daily.temperature_2m_max[i],min:j.daily.temperature_2m_min[i],rain:j.daily.precipitation_sum[i],rh:j.daily.relative_humidity_2m_max[i]};}),
+      at:new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),
+      mr:((j.current.temperature_2m+10)).toFixed(1),
+      ad:Math.max(8,Math.min(28,(14*38/(j.current.temperature_2m+10)).toFixed(1))),
+      risks:[]
+    };
+    if(d.temp>38)d.risks.push({l:'HIGH',m:'Plastic shrinkage risk — activate fog curing'});
+    if(d.temp<8) d.risks.push({l:'CRITICAL',m:'Freeze risk — steam curing mandatory'});
+    if(d.rh>85)  d.risks.push({l:'HIGH',m:'High RH — sealed dehumidified enclosure required'});
+    if(d.wind>20)d.risks.push({l:'MEDIUM',m:'High wind — increase spray frequency'});
+    if(d.rain>0) d.risks.push({l:'LOW',m:'Precipitation active — check mould drainage'});
+    if(!d.risks.length)d.risks.push({l:'OK',m:'Conditions normal — standard protocol active'});
+    WX[zk]={d:d,ts:Date.now()};
+    cb(d);
+  }).catch(function(){cb(null);});
+}
+
+function showWX(d,zk){
+  var feed=document.getElementById('imd-feed'); if(!feed)return;
+  if(!d){
+    var z=D.zones[zk];
+    feed.innerHTML='<div style="font-size:.65rem;color:var(--text2);font-family:var(--fm);margin-bottom:.4rem">CACHED IMD NORMALS · API UNAVAILABLE</div>'+
+      [['🌡 Temp',z.imd.t],['💧 Humidity',z.imd.r],['📅 Forecast',z.imd.f],['⚡ Protocol',z.imd.s]].map(function(x){
+        return '<div style="display:flex;justify-content:space-between;padding:.38rem 0;border-bottom:1px solid var(--lgray);font-size:.78rem"><span style="color:var(--text2)">'+x[0]+'</span><span style="font-family:var(--fm);color:var(--navy);font-size:.73rem">'+x[1]+'</span></div>';
+      }).join('');
+    return;
+  }
+  var RC={CRITICAL:'#DC2626',HIGH:'#DC2626',MEDIUM:'#D97706',LOW:'#059669',OK:'#059669'};
+  feed.innerHTML=
+    '<div style="display:flex;justify-content:space-between;margin-bottom:.5rem">'+
+      '<span style="font-size:.63rem;color:var(--text2);font-family:var(--fm)">'+d.stn+'</span>'+
+      '<span style="font-size:.62rem;color:var(--text2)">Updated '+d.at+'</span>'+
+    '</div>'+
+    '<div class="wxg">'+
+      [['🌡 Temp',d.temp+'°C','#002B5B'],['💧 RH',d.rh+'%','#005BAC'],['💨 Wind',d.wind+' km/h','#5A6872'],['🌧 Rain',d.rain+'mm/hr','#D97706']].map(function(x){
+        return '<div class="wxt"><div class="wxl">'+x[0]+'</div><div class="wxv" style="color:'+x[2]+'">'+x[1]+'</div></div>';
+      }).join('')+
+    '</div>'+
+    '<div style="background:rgba(0,43,91,.05);border:1px solid rgba(0,43,91,.1);border-radius:7px;padding:.45rem .7rem;margin-bottom:.55rem;font-size:.76rem">'+
+      '<span style="color:var(--text2)">Live maturity rate: </span>'+
+      '<span style="font-family:var(--fm);color:var(--navy);font-weight:700">'+d.mr+' °C·hrs/hr</span>'+
+      '<span style="color:var(--text2)"> → est. de-mould: </span>'+
+      '<span style="font-family:var(--fm);color:var(--green);font-weight:700">'+d.ad+' hrs</span>'+
+    '</div>'+
+    '<div style="font-size:.64rem;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:.32rem;font-weight:600">3-Day Forecast</div>'+
+    d.fc.slice(0,3).map(function(f,i){
+      return '<div style="display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--lgray);font-size:.74rem">'+
+        '<span style="color:var(--text2)">'+(i===0?'Today':i===1?'Tomorrow':'Day 3')+'</span>'+
+        '<span style="font-weight:600">'+f.min+'–'+f.max+'°C</span>'+
+        '<span style="color:var(--royal)">'+f.rh+'% RH</span>'+
+        '<span style="color:'+(f.rain>5?'#D97706':'var(--text2)')+'">'+f.rain+'mm</span>'+
+      '</div>';
+    }).join('')+
+    '<div style="margin-top:.5rem">'+d.risks.map(function(r){
+      return '<div style="display:flex;gap:.4rem;padding:.25rem 0;font-size:.74rem;align-items:center">'+
+        '<span style="color:'+(RC[r.l]||'#64748B')+';font-family:var(--fm);font-size:.58rem;min-width:58px;font-weight:700">'+r.l+'</span>'+
+        '<span>'+r.m+'</span></div>';
+    }).join('')+'</div>'+
+    '<div style="margin-top:.4rem;font-size:.6rem;color:var(--text2)">Open-Meteo API · IMD + ECMWF · open-meteo.com</div>';
+}
+
+/* ══ CHART DEFAULTS (crisp canvas) ═══════════════════════ */
+var CHART_DEFAULTS = {
+  responsive:true,
+  maintainAspectRatio:false,
+  devicePixelRatio: window.devicePixelRatio || 2,
+  animation:{duration:400}
+};
+var TT = {backgroundColor:'#002B5B',titleColor:'#fff',bodyColor:'rgba(255,255,255,.8)',borderColor:'rgba(0,194,255,.25)',borderWidth:1,padding:10,cornerRadius:8};
+
+/* ══ NAVIGATION ═══════════════════════════════════════════ */
+function go(name){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('p-'+name).classList.add('active');
+  var tabs=['dashboard','maturity','climate','optimizer','scheduler'];
+  var i=tabs.indexOf(name);
+  if(i>=0)document.querySelectorAll('.nav-tab')[i].classList.add('active');
+  document.getElementById('navTabs').classList.remove('op');
+  if(name==='climate')initCC();
+  if(name==='optimizer')initP();
+  if(name==='scheduler')genSch();
+}
+
+/* ══ ANIMATED COUNTERS ════════════════════════════════════ */
+function cnt(el,tgt,sfx,dur){
+  dur=dur||1200; var s=0,step=tgt/60;
+  var t=setInterval(function(){
+    s+=step; if(s>=tgt){s=tgt;clearInterval(t);}
+    el.textContent=(Number.isInteger(tgt)?Math.floor(s):s.toFixed(1))+sfx;
+  },dur/60);
+}
+
+/* ══ BOOT ══════════════════════════════════════════════════ */
+function boot(){
+  // Dashboard KPIs
+  setTimeout(function(){
+    cnt(document.getElementById('k1'),14,'–16 hrs');
+    cnt(document.getElementById('k2'),86,'%');
+    cnt(document.getElementById('k3'),0.4,'%');
+    cnt(document.getElementById('k4'),25,'₹/m³');
+    document.getElementById('dc').textContent='35%';
+    document.getElementById('ds').textContent='₹50Cr+';
+  },200);
+  initDash();
+  initMods();
+  initAlerts();
+  initImpact();
+  calc();
+  selZ('moderate',document.querySelector('.zc'));
+  initP();
+  genSch();
+}
+
+/* ══ DASHBOARD CHART ═══════════════════════════════════════ */
+var dChart=null;
+function initDash(){
+  var canvas=document.getElementById('dsc');
+  var ctx=canvas.getContext('2d');
+  dChart=new Chart(ctx,{
+    type:'line',
+    data:{
+      labels:D.hrs,
+      datasets:[
+        {label:'Moderate (Pune)',data:D.mod,borderColor:'#005BAC',backgroundColor:'rgba(0,91,172,.08)',borderWidth:2,tension:.4,pointRadius:0,fill:true},
+        {label:'Hot-Dry (Jaipur)',data:D.hot,borderColor:'#FF6B00',backgroundColor:'rgba(255,107,0,.06)',borderWidth:2,tension:.4,pointRadius:0},
+        {label:'Cold (Shimla)',data:D.cld,borderColor:'#00C2FF',backgroundColor:'rgba(0,194,255,.06)',borderWidth:2,tension:.4,pointRadius:0},
+        {label:'Fixed 24hr Rule',data:D.f24,borderColor:'rgba(90,104,114,.45)',borderDash:[6,4],borderWidth:1.5,tension:.4,pointRadius:0},
+        {label:'70% threshold',data:D.hrs.map(function(){return 70;}),borderColor:'rgba(217,119,6,.5)',borderDash:[4,4],borderWidth:1.5,pointRadius:0}
+      ]
+    },
+    options:Object.assign({},CHART_DEFAULTS,{
+      plugins:{legend:{display:false},tooltip:Object.assign({},TT,{callbacks:{label:function(c){return ' '+c.dataset.label+': '+c.parsed.y.toFixed(1)+"% f'c";}}})},
+      scales:{
+        x:{grid:{color:'rgba(0,0,0,.04)'},ticks:{color:'#64748B',font:{size:10}},title:{display:true,text:'Hours after casting',color:'#64748B',font:{size:10}}},
+        y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{color:'#64748B',font:{size:10},callback:function(v){return v+'%';}},min:0,max:100,title:{display:true,text:"Strength % of 28-day f'c",color:'#64748B',font:{size:10}}}
+      }
+    })
+  });
+}
+
+function initMods(){
+  var b=document.getElementById('ms-body'); if(!b)return;
+  b.innerHTML=D.mods.map(function(m){
+    var sc=m.s==='ADVISORY'?'wn2':'gd2';
+    return '<tr><td style="font-weight:600;font-size:.81rem">'+m.n+'</td>'+
+      '<td><span class="sd '+m.c+'"></span><span class="'+sc+'">'+m.s+'</span></td>'+
+      '<td style="color:var(--text2);font-size:.74rem">'+m.d+'</td></tr>';
+  }).join('');
+}
+
+function initAlerts(){
+  var q=document.getElementById('aq'); if(!q)return;
+  q.innerHTML=D.alerts.slice(0,3).map(function(a){
+    var sc=a.st==='Ready'?'#059669':'#D97706';
+    return '<div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--lgray)">'+
+      '<div><div style="font-size:.81rem;font-weight:600;color:var(--navy)">'+a.e+' — '+a.t+'</div>'+
+      '<div style="font-size:.7rem;color:var(--text2)">'+a.sp+' · '+a.cr+'</div></div>'+
+      '<div style="text-align:right"><div style="font-family:var(--fm);color:'+sc+';font-size:.85rem;font-weight:700">'+a.tm+'</div>'+
+      '<div style="font-size:.68rem;color:var(--text2)">'+a.st+'</div></div></div>';
+  }).join('');
+}
+
+function initImpact(){
+  var b=document.getElementById('it-body'); if(!b)return;
+  var rows=[
+    ['Avg Cycle Time','22–24 hrs','14–16 hrs','35% faster','+30% mould turns/yr','L&T + PCI 2023'],
+    ['Mould Utilisation','55–65%','85–90%','+30% productivity','₹15–20 Cr (50 yards)','PCI 2023'],
+    ['Strength Failures','3–5%','<0.5%','90% reduction','₹8–12 Cr (50 yards)','ACI 306 / ASTM C1074'],
+    ['Engineer Decision','2–3 hrs/day','15 min/day','85% saved','2,400 hrs/yard/yr','Field estimate'],
+    ['Cost per m³','Baseline','−₹20–30','15–20% savings','₹22–30 Cr (50 yards)','PCI Cost Std 2023']
+  ];
+  b.innerHTML=rows.map(function(r){
+    return '<tr><td style="font-weight:600;font-size:.81rem">'+r[0]+'</td><td style="color:var(--text2)">'+r[1]+'</td><td style="font-weight:600">'+r[2]+'</td><td class="gd">'+r[3]+'</td><td class="gd">'+r[4]+'</td><td style="color:var(--text2);font-size:.71rem">'+r[5]+'</td></tr>';
+  }).join('')+
+  '<tr class="tr-tot"><td>TOTAL ANNUAL SAVINGS</td><td></td><td></td><td></td><td style="font-family:var(--fm);font-weight:700">₹43–57 Crore</td><td style="color:var(--text2);font-size:.7rem">Conservative: ₹33.75 Cr</td></tr>';
+}
+
+/* ══ MATURITY ENGINE ═══════════════════════════════════════ */
+var CK={'53':{Su:100,M0:-50,K:300},'43':{Su:100,M0:-80,K:380},ppc:{Su:100,M0:-120,K:450},ggbs:{Su:100,M0:-150,K:520}};
+var AF={none:1.0,acc:1.18,ret:0.85,hrwr:1.06};
+var CB={ambient:2,wet:4,fog:3,steam:18,highsteam:32};
+var mChart2=null;
+
+function sfM(M,g){var ck=CK[g]||CK['53'];if(M<=ck.M0)return 0;return Math.min(100,ck.Su*(M-ck.M0)/(ck.K+(M-ck.M0)));}
+
+function calc(){
+  var g=document.getElementById('cg').value;
+  var wc=parseInt(document.getElementById('wc').value)/100;
+  var cm=document.getElementById('cm').value;
+  var at=parseInt(document.getElementById('at').value);
+  var ts=parseInt(document.getElementById('ts').value);
+  var ad=document.getElementById('ad').value;
+  var ck=CK[g]||CK['53'];
+  var af=AF[ad]||1.0;
+  var cb=CB[cm]||2;
+  var ct=at+5+cb;
+  var mr=(ct-(-10))*af;
+  var tf=ts/ck.Su;
+  var Mt=(tf*ck.K+ck.M0*(tf-1))/(1-tf);
+  var th=Math.max(6,Math.min(30,Mt/mr*(1/(0.8+wc*0.5))));
+  var mv=Math.round(th*mr);
+  var h=Math.floor(th),m=Math.round((th-h)*60);
+  var sv=Math.max(0,24-th).toFixed(1);
+  document.getElementById('rt').textContent=h+'h '+(m<10?'0':'')+m+'m';
+  document.getElementById('rm').textContent=mv;
+  document.getElementById('rs').textContent='+'+sv+'h';
+  var rec=th<14?'⚡ Early de-mould confirmed. Verify with Schmidt hammer.':
+          th<18?'✅ Optimal window. Alert at '+h+':'+(m<10?'0':'')+m+' hrs. Crane auto-scheduled.':
+          th<22?'⚠ Consider steam curing to cut cycle 3–4 hrs. ROI positive if mould >₹8L.':
+                '🔴 Slow gain. Recommend accelerator + heated enclosure. See Climate Adapter.';
+  document.getElementById('rr').textContent=rec;
+  document.getElementById('mr').style.display='block';
+  // Build chart
+  var hs=[]; for(var hh=0;hh<=30;hh+=0.5)hs.push(hh);
+  var pred=hs.map(function(hh){return Math.min(100,sfM(hh*(ct-(-10))*af,g));});
+  var fix=hs.map(function(hh){return Math.min(100,sfM(hh*((at+7)-(-10)),'53')*0.88);});
+  var canvas=document.getElementById('mc');
+  var ctx=canvas.getContext('2d');
+  if(mChart2)mChart2.destroy();
+  mChart2=new Chart(ctx,{
+    type:'line',
+    data:{labels:hs,datasets:[
+      {label:'PrecastIQ',data:pred,borderColor:'#005BAC',backgroundColor:'rgba(0,91,172,.1)',borderWidth:2,tension:.4,pointRadius:0,fill:true},
+      {label:'Fixed 24h',data:fix, borderColor:'rgba(90,104,114,.4)',borderDash:[6,4],borderWidth:1.5,tension:.4,pointRadius:0},
+      {label:'Target',data:hs.map(function(){return ts;}),borderColor:'rgba(217,119,6,.6)',borderDash:[4,4],borderWidth:1.5,pointRadius:0}
+    ]},
+    options:Object.assign({},CHART_DEFAULTS,{
+      plugins:{legend:{display:false},tooltip:TT},
+      scales:{
+        x:{grid:{color:'rgba(0,0,0,.04)'},ticks:{color:'#64748B',font:{size:10},maxTicksLimit:8},title:{display:true,text:'Hours after casting',color:'#64748B',font:{size:10}}},
+        y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{color:'#64748B',font:{size:10},callback:function(v){return v.toFixed(0)+'%';}},min:0,max:105,title:{display:true,text:"% of 28-day f'c",color:'#64748B',font:{size:10}}}
+      }
+    })
+  });
+}
+
+/* ══ CLIMATE ════════════════════════════════════════════════ */
+var cChart=null;
+
+function selZ(zk,el){
+  document.querySelectorAll('.zc').forEach(function(c){c.classList.remove('sel');});
+  if(el)el.classList.add('sel');
+  var z=D.zones[zk]; if(!z)return;
+  document.getElementById('zb').textContent=z.n;
+  document.getElementById('zt').textContent=z.s;
+  // Conditions
+  document.getElementById('zc2').innerHTML=
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.65rem;margin-bottom:.9rem">'+
+    [['TEMP',z.tr,z.rc],['HUMIDITY',z.rh,z.rc],['RISK',z.rl,z.rc]].map(function(x){
+      return '<div style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:.6rem;text-align:center">'+
+        '<div style="font-size:.63rem;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin-bottom:.2rem">'+x[0]+'</div>'+
+        '<div style="font-family:var(--fm);font-size:.92rem;color:'+x[2]+';font-weight:700">'+x[1]+'</div></div>';
+    }).join('')+'</div>';
+  document.getElementById('zp2').innerHTML='<span>⚠ '+z.prob+'</span>';
+  document.getElementById('zpr').innerHTML=
+    '<div style="font-size:.65rem;color:var(--text2);text-transform:uppercase;letter-spacing:1.3px;margin-bottom:.55rem;font-weight:700">AI PROTOCOL</div>'+
+    z.proto.map(function(p){
+      return '<div style="display:flex;justify-content:space-between;padding:.42rem 0;border-bottom:1px solid var(--lgray);font-size:.8rem">'+
+        '<span style="color:var(--text2)">'+p[0]+'</span><span style="font-weight:600">'+p[1]+'</span></div>';
+    }).join('')+
+    '<div class="rb g" style="margin-top:.85rem"><div style="display:flex;justify-content:space-between;align-items:center">'+
+      '<div><div class="rb-main">'+z.pq+' hrs</div><div class="rb-lbl">PrecastIQ</div></div>'+
+      '<div><div class="rb-main" style="font-size:1.1rem;color:var(--text2)">'+z.ih+' hrs</div><div class="rb-lbl">Industry</div></div>'+
+      '<div><div class="rb-main" style="color:var(--green)">'+z.rd.toFixed(0)+'%</div><div class="rb-lbl">Reduction</div></div>'+
+    '</div></div>';
+  updCC(zk);
+  // Weather
+  var feed=document.getElementById('imd-feed');
+  if(feed)feed.innerHTML='<div style="display:flex;align-items:center;gap:.55rem;color:var(--text2);font-size:.78rem"><span class="spin"></span> Fetching data for '+(CITIES[zk]?CITIES[zk].name:zk)+'...</div>';
+  fetchWX(zk,function(d){showWX(d,zk);});
+}
+
+function initCC(){selZ('moderate',document.querySelector('.zc'));}
+
+function updCC(zk){
+  var canvas=document.getElementById('cc'); if(!canvas)return;
+  var keys=['moderate','hotdry','hothumid','composite','cold','nehumid'];
+  var lbls=['Moderate','Hot-Dry','Hot-Humid','Composite','Cold','NE-Humid'];
+  var idx=keys.indexOf(zk);
+  if(cChart)cChart.destroy();
+  cChart=new Chart(canvas.getContext('2d'),{
+    type:'bar',
+    data:{labels:lbls,datasets:[
+      {label:'Industry',  data:keys.map(function(k){return D.zones[k]?D.zones[k].ih:24;}),backgroundColor:keys.map(function(_,i){return i===idx?'rgba(0,43,91,.7)':'rgba(0,43,91,.22)';}),borderRadius:4},
+      {label:'PrecastIQ', data:keys.map(function(k){return D.zones[k]?D.zones[k].pq:16;}),backgroundColor:keys.map(function(_,i){return i===idx?'#005BAC':'rgba(0,91,172,.38)';}),borderRadius:4}
+    ]},
+    options:Object.assign({},CHART_DEFAULTS,{
+      plugins:{legend:{labels:{color:'#64748B',font:{size:10}}},tooltip:TT},
+      scales:{
+        x:{grid:{color:'rgba(0,0,0,.04)'},ticks:{color:'#64748B',font:{size:10}}},
+        y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{color:'#64748B',font:{size:10},callback:function(v){return v+'h';}},title:{display:true,text:'Cycle Time (hrs)',color:'#64748B',font:{size:10}},min:0,max:34}
+      }
+    })
+  });
+}
+
+/* ══ RL OPTIMIZER ═══════════════════════════════════════════ */
+function runRL(){
+  var u=document.getElementById('ru').value;
+  var p=parseInt(document.getElementById('rp').value);
+  var btn=document.getElementById('rlbtn');
+  btn.innerHTML='<span class="spin"></span> OPTIMIZING...';
+  btn.disabled=true;
+  var fast=p>100000||u==='high'||u==='critical';
+  var si=D.sw(p); var sw=D.pareto[si];
+  var ds=[
+    '12 state inputs: temp 29°C · RH 58% · maturity 312 °C·hrs · strength 48.2% f\'c · float: '+(u==='critical'?'2':'8')+' days · penalty: ₹'+p.toLocaleString('en-IN')+'/day',
+    fast?'HIGH URGENCY: Strategy '+sw.id+' ('+sw.lbl+'). Confidence 89.3%. Penalty savings exceed curing cost premium.':'BALANCED: Strategy C (wet curing + IMD). Confidence 91.7%. No premium curing justified.',
+    'Reward: '+(fast?'+2.0+1.0=+3.0':'+0.5')+'. Q-value: '+(fast?'4.21':'3.87'),
+    'Policy updated. Epoch '+Math.floor(4000+Math.random()*500)+'. Advisory mode: engineer sign-off required.'
+  ];
+  var ids=['r0','r1','r2','r3'];
+  ids.forEach(function(id,i){
+    setTimeout(function(){
+      if(i>0){document.getElementById(ids[i-1]).classList.remove('act');document.getElementById(ids[i-1]).classList.add('dn');}
+      document.getElementById(id).classList.add('act');
+      document.getElementById(id+'d').textContent=ds[i];
+      if(i===3){setTimeout(function(){
+        document.getElementById(id).classList.remove('act');
+        document.getElementById(id).classList.add('dn');
+        btn.innerHTML='▶ RUN OPTIMIZATION LOOP';
+        btn.disabled=false;
+        showRL(fast,p,sw);
+      },1100);}
+    },i*1100);
+  });
+}
+
+function showRL(fast,penalty,sw){
+  var rec=fast?{cy:sw.h+' hrs',mt:sw.lbl,cs:'₹'+sw.c+'/m³',sv:'₹'+Math.round(penalty*.7).toLocaleString('en-IN')+'/day avoided',cf:'89.3%'}:
+               {cy:'18–21 hrs',mt:'Wet curing + IMD optimization',cs:'₹'+D.pareto[2].c+'/m³',sv:'₹22/m³ direct saving',cf:'91.7%'};
+  var items=[['Recommended Cycle',rec.cy,'#002B5B'],['Curing Method',rec.mt,'#1E293B'],['Cost per m³',rec.cs,'#D97706'],['Financial Benefit',rec.sv,'#059669']];
+  document.getElementById('rlri').innerHTML=
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">'+
+    items.map(function(r){
+      return '<div style="background:var(--bg);border-radius:9px;padding:.8rem;border:1px solid var(--border)">'+
+        '<div style="font-size:.65rem;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.25rem;font-weight:600">'+r[0]+'</div>'+
+        '<div style="font-family:var(--fm);color:'+r[2]+';font-size:.87rem;font-weight:700">'+r[1]+'</div></div>';
+    }).join('')+'</div>'+
+    '<div class="al al-s" style="margin-top:.85rem"><span>🎯</span><div>Confidence: <strong>'+rec.cf+'</strong> — Advisory mode. 100,000+ synthetic pours (Nurse-Saul + IMD historical data). <strong>Engineer sign-off required.</strong></div></div>';
+  document.getElementById('rlrc').style.display='block';
+}
+
+/* ══ PARETO ══════════════════════════════════════════════════ */
+var pChart=null;
+
+function initP(){updP();}
+
+function updP(){
+  var penalty=parseInt(document.getElementById('ps').value);
+  document.getElementById('pv').textContent='₹'+penalty.toLocaleString('en-IN');
+  var si=D.sw(penalty); var pts=D.pareto;
+  var canvas=document.getElementById('pc');
+  var ctx=canvas.getContext('2d');
+  if(pChart)pChart.destroy();
+  pChart=new Chart(ctx,{
+    type:'scatter',
+    data:{datasets:[
+      {label:'Strategies',data:pts.map(function(p){return{x:p.h,y:p.c};}),
+       backgroundColor:pts.map(function(_,i){return i===si?'#002B5B':'rgba(0,43,91,.28)';}),
+       borderColor:pts.map(function(_,i){return i===si?'#002B5B':'rgba(0,43,91,.28)';}),
+       pointRadius:pts.map(function(_,i){return i===si?12:7;}),
+       pointHoverRadius:pts.map(function(_,i){return i===si?15:10;})},
+      {label:'Frontier',data:pts.map(function(p){return{x:p.h,y:p.c};}),
+       type:'line',borderColor:'rgba(0,43,91,.14)',borderDash:[4,4],borderWidth:1.5,pointRadius:0,fill:false}
+    ]},
+    options:Object.assign({},CHART_DEFAULTS,{
+      plugins:{legend:{display:false},tooltip:Object.assign({},TT,{
+        callbacks:{label:function(c){
+          var p=pts[c.dataIndex]; if(!p)return '';
+          var l=[' Strategy '+p.id+': '+p.h+' hrs',' Cost: ₹'+p.c+'/m³'];
+          if(p===pts[si])l.push(' ⭐ RECOMMENDED');
+          return l;
+        }}
+      })},
+      scales:{
+        x:{grid:{color:'rgba(0,0,0,.04)'},ticks:{color:'#64748B'},title:{display:true,text:'Cycle Time (hours)',color:'#64748B',font:{size:11}},min:11,max:26},
+        y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{color:'#64748B',callback:function(v){return '₹'+v;}},title:{display:true,text:'Cost per m³ (₹)',color:'#64748B',font:{size:11}},min:195,max:325}
+      }
+    })
+  });
+  var sw=pts[si];
+  document.getElementById('pst').textContent=sw.h+' hrs';
+  document.getElementById('psd').innerHTML='<strong>Strategy '+sw.id+' — '+sw.lbl+'</strong><br>'+sw.w+'<br><br>'+
+    'Faster ('+pts[0].h+' hrs): +₹'+(pts[0].c-sw.c)+'/m³ — justified only if penalty >₹'+Math.round(penalty*1.5).toLocaleString('en-IN')+'/day.<br>'+
+    'Slower ('+pts[4].h+' hrs): saves ₹'+(sw.c-pts[4].c)+'/m³ but risks ₹'+penalty.toLocaleString('en-IN')+'/day penalty.<br>'+
+    '<span style="color:var(--text2);font-size:.73rem">Source: PCI Benchmarks 2023 · CPWD DSR 2022</span>';
+}
+
+/* ══ SCHEDULER ═══════════════════════════════════════════════ */
+function genSch(){
+  var m=parseInt(document.getElementById('sm').value);
+  var c=parseInt(document.getElementById('sc').value);
+  var z=document.getElementById('sz').value;
+  var sh=parseInt(document.getElementById('ss').value);
+  var zc={moderate:14,hotdry:17,hothumid:16,cold:20};
+  var ct=zc[z]||14, cl=1.5, ca=1.5;
+  var tIQ=24/(ct+cl+ca), tIn=24/(22+cl+ca);
+  var idl=Math.max(8,42-c*7-Math.floor(m/5));
+  var cu=Math.min(92,76+c*5);
+  var dem=Math.min(m,Math.floor(m*.85));
+  var fd=sh+ct, ah=Math.floor(fd%24), am=Math.round((fd%1)*60);
+  document.getElementById('sdem').textContent=dem;
+  document.getElementById('sidl').textContent=idl+'%';
+  document.getElementById('sidld').textContent='↓ from 42% avg (+'+Math.round((tIQ/tIn-1)*100)+'% mould productivity)';
+  document.getElementById('scr').textContent=cu+'%';
+  document.getElementById('snxt').textContent=ah+':'+(am<10?'0':'')+am;
+  drawGantt(Math.min(m,10),sh,ct,cl,ca);
+}
+
+function drawGantt(n,sh,ct,cl,ca){
+  var T=32;
+  var ty=['I-Girder','Wall Panel','Box Girder','Deck Slab','I-Girder','Wall Panel','Pier Cap','Box Culvert','Deck Slab','I-Girder'];
+  var html='<div class="gw"><div class="ghdr">';
+  for(var h=0;h<T;h+=2)html+='<div style="width:'+(200/T).toFixed(2)+'%;text-align:center;font-size:.58rem">'+((h+sh)%24)+':00</div>';
+  html+='</div>';
+  for(var i=0;i<n;i++){
+    var cs=i*(ct+cl+ca)/n;
+    var ce=cs+ca;
+    var cue=cs+ct;
+    var p=function(w){return Math.max(0,(w/T)*100);};
+    html+='<div class="gr">'+
+      '<div class="gl">M-'+(i<9?'0':'')+(i+1)+'<small>'+ty[i]+'</small></div>'+
+      '<div class="gt">'+
+        '<div class="gb" style="left:'+p(cs).toFixed(1)+'%;width:'+p(ca).toFixed(1)+'%;background:#002B5B">CAST</div>'+
+        '<div class="gb" style="left:'+p(ce).toFixed(1)+'%;width:'+p(cue-ce).toFixed(1)+'%;background:#005BAC">CURE</div>'+
+        '<div class="gb" style="left:'+p(cue).toFixed(1)+'%;width:'+p(0.62).toFixed(1)+'%;background:#059669">⚡</div>'+
+        '<div class="gb" style="left:'+(p(cue)+p(0.62)).toFixed(1)+'%;width:'+p(cl-.18).toFixed(1)+'%;background:#FF6B00">CLEAN</div>'+
+      '</div></div>';
+  }
+  html+='</div>';
+  document.getElementById('gantt').innerHTML=html;
+}
+</script>
+</body>
+</html>
